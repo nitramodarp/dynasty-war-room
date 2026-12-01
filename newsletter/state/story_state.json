@@ -665,26 +665,14 @@
       "last_mistake": null
     },
     "The Josh Allens \ud83d\udc10": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "J.J. McCarthy",
-        "benched_points": 15.62,
-        "started_instead": "Josh Allen",
-        "started_points": 5.54,
-        "margin": 10.08
-      }
+      "last_mistake": null
     },
     "Playing for 2027": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Michael Mayer",
-        "benched_points": 18.3,
-        "started_instead": "Colston Loveland",
-        "started_points": -0.5,
-        "margin": 18.8
-      }
+      "last_mistake": null
     },
     "Kirkumcised Penix": {
       "consecutive_weeks": 0,
@@ -697,37 +685,19 @@
       "last_mistake": null
     },
     "NateDawg726": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Joe Milton",
-        "benched_points": 37.74,
-        "started_instead": "Kirk Cousins",
-        "started_points": 12.24,
-        "margin": 25.5
-      }
+      "last_mistake": null
     },
     "demon44": {
-      "consecutive_weeks": 2,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Adonai Mitchell",
-        "benched_points": 14.0,
-        "started_instead": "Jadarian Price",
-        "started_points": 3.9,
-        "margin": 10.1
-      }
+      "last_mistake": null
     },
     "LaHorrible": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Jerry Jeudy",
-        "benched_points": 15.5,
-        "started_instead": "DJ Moore",
-        "started_points": 2.5,
-        "margin": 13.0
-      }
+      "last_mistake": null
     },
     "mikelanta": {
       "consecutive_weeks": 0,

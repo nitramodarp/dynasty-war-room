@@ -386,6 +386,17 @@ def enrich_matchup_players(matchups, players_db, roster_positions, rosters_by_id
         else:
             mismatches += 1
 
+        # DECISIVE-ONLY RULE: a bench swap only counts as a "mistake" if the team
+        # LOST and the point gap exceeds the losing margin, i.e. correcting it
+        # would have flipped the result. Anything else is kept separately and
+        # is never called a mistake.
+        not_decisive = None
+        if bench_mistake:
+            deficit = abs(m.get("margin") or 0)
+            if not (m.get("result") == "L" and bench_mistake["margin"] > deficit):
+                not_decisive, bench_mistake = bench_mistake, None
+        m["bench_gap_not_decisive"] = not_decisive
+
         # Keep what the model can use: starters, plus anyone who scored.
         m["players_resolved"] = [p for p in resolved if p["started"] or p["points"]]
         m["top_scorer_on_roster"] = top_scorer
@@ -851,6 +862,13 @@ def main():
                     by_id.setdefault(m["matchup_id"], []).append(m["roster_id"])
             remaining.append([tuple(v) for v in by_id.values() if len(v) == 2])
         clinch = compute_clinch(standings, remaining)
+        from clinch import compute_matchup_stakes
+        playoff_picture["key_matchups"] = compute_matchup_stakes(
+            standings, remaining, games_played=week_to_recap) or []
+        playoff_picture["key_matchups_basis"] = (
+            "Rough Monte Carlo estimates (20,000 simulations): each team scores around its season "
+            "average each remaining week, results and the points-based seed follow from those scores. "
+            "Ranked by how much the game swings playoff and bye odds. Real tiebreakers may differ.")
         playoff_picture["clinch_notes"] = (clinch or {}).get("notes", [])
         playoff_picture["clinch_basis"] = (
             f"Computed by exhaustive enumeration of the {clinch['games_remaining']} remaining "

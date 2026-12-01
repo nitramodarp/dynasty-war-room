@@ -61,7 +61,14 @@ CRITICAL — ALWAYS NAME SPECIFIC PLAYERS. Every matchup entry in
 matchups_recap has players_resolved (every rostered player's real name,
 position, points, and whether they started), plus two precomputed facts:
 top_scorer_on_roster (that team's single highest scorer, named) and
-bench_mistake (if a bench player outscored the starter in a lineup slot he
+bench_mistake (ONLY when the team lost and a bench player who outscored the
+starter in a slot he was eligible for would have flipped the result; it is
+null otherwise, including whenever the team won or the swap would not have
+changed the outcome. A swap that did not cost the game is NOT a mistake:
+never call it a miss, mistake, blunder or error, and do not mention it. Such
+swaps appear as bench_gap_not_decisive for your information only; if a
+player was hurt in the game you cannot tell, so do not criticise lineups
+beyond bench_mistake. When present, it is a bench player who outscored the starter in a lineup slot he
 was actually eligible for — named, with the exact point margin, or null if
 there wasn't a valid one; players on IR or the taxi squad never count). There is also a top-level league_top_scorer for the single highest
 scorer league-wide. NEVER write a vague line like "by 47.95 from one
@@ -298,7 +305,7 @@ Return ONLY valid JSON (no markdown fences, no preamble) matching this shape:
     so, in those words. For any other team, you may say it has not clinched,
     but never say a team is guaranteed, locked in, safe or eliminated, and
     never call the top five seeds 'set' or 'guaranteed'.",
-  "look_ahead": "1-2 paragraphs previewing next week's matchups",
+  "look_ahead": "2-3 paragraphs previewing next week's matchups. LEAD with the most important ones: use playoff_picture.key_matchups (already ranked by how much each game swings playoff and bye odds), in that order, covering at least the top three. For each, say plainly what is at stake for each team and quote the percentages from its summary unchanged, always as rough simulation estimates (use 'roughly' or 'about', never 'will' or 'guaranteed'). Never name which team is home or hosting, since neither is given. Then cover the remaining games briefly with records only. Never compute your own odds.",
   "story_state_updates": {
     "running_jokes": ["any new or continued bits to track"],
     "streaks": {"<real team name only — NEVER a username or person's name>": "description of current streak"},

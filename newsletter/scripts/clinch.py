@@ -36,12 +36,12 @@ def compute_clinch(standings, remaining_weeks, byes=2, spots=5, max_games=16):
         if divisional:
             divs = {}
             for rid in ids:
-                divs.setdefault(teams[rid]["division"], []).append(rid)
+                divs.setdefault(teams[rid].get("division"), []).append(rid)
             leader_w = {d: max(w[r] for r in rs) for d, rs in divs.items()}
         for rid in ids:
             mine = w[rid]
             if divisional:
-                d = teams[rid]["division"]
+                d = teams[rid].get("division")
                 mates = [r for r in divs[d] if r != rid]
                 is_winner = all(mine > w[r] for r in mates)
                 rivals = sum(1 for dd, lw in leader_w.items() if dd != d and lw >= mine)
@@ -92,13 +92,25 @@ def _seed_redraft(w, teams, fpts, divs):
     return playoff, set(winners[:2])
 
 
+def _seed_flat(w, teams, fpts, spots=5, byes=2):
+    """No divisions: top `spots` by record (points break ties), then the
+    highest-scoring team among the rest takes the final seed."""
+    order = sorted(teams, key=lambda r: (w[r], fpts[r]), reverse=True)
+    playoff = set(order[:spots])
+    rest = order[spots:]
+    if rest:
+        playoff.add(max(rest, key=lambda r: fpts[r]))
+    return playoff, set(order[:byes])
+
+
 def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
                            sims=20000, score_sd=28.0, seed=12):
     """Monte Carlo estimate of how much each game in the NEXT week swings each
     team's playoff and bye odds. Each team scores Normal(its season average,
     score_sd) every remaining week; results, final records and the points-based
     seed all come out of those scores, so the sixth-seed race is uncertain too.
-    Divisional (redraft) format only. Returns None if it can't be computed."""
+    Handles divisional (redraft) and flat (dynasty) formats. Returns None if
+    it can't be computed."""
     import random
     games = [g for wk in remaining_weeks for g in wk]
     if not remaining_weeks or not games:
@@ -106,13 +118,14 @@ def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
     teams = {t["roster_id"]: t for t in standings}
     if any(a not in teams or b not in teams for a, b in games):
         return None
-    if all(t.get("division") is None for t in standings) or not games_played:
+    if not games_played:
         return None
+    divisional = any(t.get("division") is not None for t in standings)
     base = {r: t["wins"] + 0.5 * t.get("ties", 0) for r, t in teams.items()}
     avg = {r: t["fpts"] / games_played for r, t in teams.items()}
     divs = {}
     for r, t in teams.items():
-        divs.setdefault(t["division"], []).append(r)
+        divs.setdefault(t.get("division"), []).append(r)
     nxt = len(remaining_weeks[0])
     rng = random.Random(seed)
     tally = {}
@@ -130,7 +143,8 @@ def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
                 win = a if sc[a] >= sc[b] else b
                 w[win] += 1
                 results.append(win)
-        playoff, bye = _seed_redraft(w, teams, fp, divs)
+        playoff, bye = (_seed_redraft(w, teams, fp, divs) if divisional
+                        else _seed_flat(w, teams, fp))
         for r in teams:
             total[r][0] += 1
             total[r][1] += r in playoff
@@ -158,7 +172,7 @@ def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
             d["swing"] = (d["playoff_pct_if_win"] - d["playoff_pct_if_loss"]) + (d["bye_pct_if_win"] - d["bye_pct_if_loss"])
             lev += d["swing"]
             det.append(d)
-        same_div = teams[a]["division"] == teams[b]["division"]
+        same_div = divisional and teams[a].get("division") == teams[b].get("division")
         parts = []
         for d in det:
             bit = (f"{d['team']} ({d['record']}) makes the playoffs in roughly {d['playoff_pct_if_win']}% of "
