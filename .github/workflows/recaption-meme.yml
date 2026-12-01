@@ -6,6 +6,9 @@ on:
       captions:
         description: 'JSON list of captions, e.g. ["top", "bottom"]'
         required: true
+      template_name:
+        description: 'Optional Imgflip template name to switch to (blank = keep current)'
+        required: false
 
 permissions:
   contents: write
@@ -23,6 +26,7 @@ jobs:
         run: python newsletter/scripts/recaption_meme.py
         env:
           MEME_CAPTIONS: ${{ github.event.inputs.captions }}
+          MEME_TEMPLATE: ${{ github.event.inputs.template_name }}
           IMGFLIP_USERNAME: ${{ secrets.IMGFLIP_USERNAME }}
           IMGFLIP_PASSWORD: ${{ secrets.IMGFLIP_PASSWORD }}
       - name: Render final page

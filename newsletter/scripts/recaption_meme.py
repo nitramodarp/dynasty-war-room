@@ -10,7 +10,9 @@ captions = json.loads(os.environ["MEME_CAPTIONS"])
 with open(PATHS["meme"]) as f:
     meme = json.load(f)
 memes = requests.get("https://api.imgflip.com/get_memes", timeout=20).json()["data"]["memes"]
-tpl = next(t for t in memes if t["name"] == meme["template_name"])
+want = os.environ.get("MEME_TEMPLATE") or meme["template_name"]
+tpl = next(t for t in memes if t["name"] == want)
+meme["template_name"] = tpl["name"]
 if len(captions) != tpl["box_count"]:
     raise SystemExit(f"{tpl['name']} needs {tpl['box_count']} captions, got {len(captions)}")
 data = {"template_id": tpl["id"], "username": os.environ["IMGFLIP_USERNAME"], "password": os.environ["IMGFLIP_PASSWORD"]}
