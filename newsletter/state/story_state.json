@@ -2,29 +2,30 @@
   "_comment": "Persistent narrative state for the dynasty newsletter. Written by the pipeline each week \u2014 Python owns the counters, the model only writes narrative fields. Starts empty.",
   "last_week_updated": 12,
   "running_jokes": [
-    "Silverbacks (100 vs 1) has a real bench mistake in back-to-back weeks now, both involving a running back left on the bench.",
-    "Theme From The Bottom added yet another pair of free agents this week (an uncontested quarterback and tight end swap) while sitting at 1-10, continuing the volume approach without results so far.",
-    "demon44 benched a 28.2-point Brock Purdy for a 5.06-point Daniel Jones, the first time this specific mistake has shown up for that roster.",
-    "NateDawg726 has a real bench mistake once again, this time leaving Joe Milton's 37.74 points on the bench behind Kirk Cousins's 12.24.",
     "Theme From The Bottom's bulk free-agent quarterback churn (Rourke, Aguilar, Brosmer, Kaliakmanis, among others) has produced zero combined points since being added.",
     "demon44 now has a bench mistake in back-to-back weeks, this time sitting Adonai Mitchell's 14 points for Jadarian Price's 3.9.",
     "Ja'Marr Ja'Merrier's free, uncontested pickup of Drew Lock continues paying off, up to 34.2 cumulative points since Week 9 for no cost.",
     "Theme From The Bottom's bulk free-agent quarterback churn continues to produce nothing, while the team sits at 1-11 after another blowout loss.",
     "Ja'Marr Ja'Merrier's free pickup of Drew Lock remains quietly productive at 34.2 cumulative points for zero cost.",
-    "NateDawg726 benched a 37.74-point Joe Milton for a 12.24-point Kirk Cousins, the single worst bench decision of the week by margin."
+    "NateDawg726 benched a 37.74-point Joe Milton for a 12.24-point Kirk Cousins, the single worst bench decision of the week by margin.",
+    "LaHorrible won comfortably but still left Jerry Jeudy's 15.5 points on the bench behind DJ Moore's 2.5 \u2014 didn't cost the game, but noted.",
+    "NateDawg726 left 37.74 points on the bench from Joe Milton in favor of a 12.24-point Kirk Cousins, in a game they won anyway.",
+    "Theme From The Bottom's season-long free-agent quarterback churn (Rourke, Aguilar, Brosmer, Kaliakmanis) remains at zero combined points.",
+    "Ja'Marr Ja'Merrier's free pickup of Drew Lock keeps paying out at 34.2 cumulative points for zero cost, and now the team has clinched a playoff spot outright."
   ],
   "streaks": {
-    "Brent Looking 4 His Keys": "A bench mistake this week, benching Mark Andrews for Jakobi Meyers.",
-    "Theme From The Bottom": "Continuing heavy free-agent churn (two more moves this week) with a 1-10 record and still no bench-mistake streak active.",
-    "NateDawg726": "First-time bench mistake this week, sitting a 37.74-point Joe Milton for a 12.24-point Kirk Cousins.",
-    "demon44": "Second straight week with a real bench mistake, this time a 10.1-point gap at receiver.",
-    "mikelanta": "The week's largest bench mistake, a 31.3-point gap on Tyler Allgeier left on the bench.",
-    "Full Chuba": "Two straight weeks with a real, costly bench mistake.",
-    "Ja'Marr Ja'Merrier": "No bench mistake this week; has clinched a playoff spot at 10-2.",
-    "The Josh Allens \ud83d\udc10": "Real bench mistake in back-to-back weeks now (McCarthy over Allen this week, a 10.08-point gap).",
-    "Silverbacks (100 vs 1)": "No bench mistake this week; got the league's top individual score from Jahmyr Gibbs at 45.7.",
-    "LaHorrible": "First-time bench mistake this week, sitting Jerry Jeudy's 15.5 for DJ Moore's 2.5, despite winning the game comfortably.",
-    "Playing for 2027": "First-time bench mistake this week, sitting Michael Mayer's 18.3 for Colston Loveland's -0.5, in a 67-point loss."
+    "Brent Looking 4 His Keys": "Lost by 47 despite Bucky Irving's 28.7-point day.",
+    "Theme From The Bottom": "1-11 after another lopsided loss; free-agent quarterback additions still produce nothing.",
+    "NateDawg726": "Has clinched a playoff spot at 9-3; won despite Joe Milton's 37.74 points sitting on the bench.",
+    "demon44": "Lost by over 50 with Adonai Mitchell's 14 points unused on the bench.",
+    "mikelanta": "Won behind Caleb Williams's 29.3 points.",
+    "Full Chuba": "Won behind Chuba Hubbard's 42-point outing.",
+    "Ja'Marr Ja'Merrier": "Has clinched a playoff spot at 10-2, no bench mistakes this week.",
+    "The Josh Allens \ud83d\udc10": "Lost despite 31-plus from two different running backs; holds the sixth seed on points.",
+    "Silverbacks (100 vs 1)": "Won behind the league's top individual score, Jahmyr Gibbs at 45.7.",
+    "LaHorrible": "Won comfortably despite Jerry Jeudy's 15.5 points sitting on the bench.",
+    "Playing for 2027": "Blown out by 67 points with Michael Mayer's 18.3 unused on the bench.",
+    "Kirkumcised Penix": "Lost by 35; holds the top waiver priority slot heading into next week."
   },
   "notable_quotes": [],
   "transaction_tracking": [
@@ -719,6 +720,6 @@
     "9": 1794314210000,
     "10": 1794915571000,
     "11": 1795524241937,
-    "12": 1796147425482
+    "12": 1796149480455
   }
 }

@@ -271,6 +271,141 @@
       }
     ],
     "sixth_seed_race_summary": "The Josh Allens \ud83d\udc10 holds the sixth seed with 1433.24 season points; Kirkumcised Penix trails by 69.04 points; mikelanta trails by 83.58 points; Playing for 2027 trails by 93.66 points.",
+    "key_matchups": [
+      {
+        "teams": [
+          "Playing for 2027",
+          "NateDawg726"
+        ],
+        "same_division": false,
+        "leverage": 59.0,
+        "detail": [
+          {
+            "team": "Playing for 2027",
+            "record": "6-6",
+            "playoff_pct_now": 5,
+            "playoff_pct_if_win": 15,
+            "playoff_pct_if_loss": 1,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 14
+          },
+          {
+            "team": "NateDawg726",
+            "record": "9-3",
+            "playoff_pct_now": 100,
+            "playoff_pct_if_win": 100,
+            "playoff_pct_if_loss": 100,
+            "bye_pct_now": 51,
+            "bye_pct_if_win": 64,
+            "bye_pct_if_loss": 19,
+            "swing": 45
+          }
+        ],
+        "summary": "Playing for 2027 (6-6) makes the playoffs in roughly 15% of simulations with a win and roughly 1% with a loss; NateDawg726 (9-3) makes the playoffs in roughly 100% of simulations with a win and roughly 100% with a loss, and gets a first-round bye in roughly 64% with a win versus 19% with a loss."
+      },
+      {
+        "teams": [
+          "Silverbacks (100 vs 1)",
+          "mikelanta"
+        ],
+        "same_division": false,
+        "leverage": 53.0,
+        "detail": [
+          {
+            "team": "Silverbacks (100 vs 1)",
+            "record": "8-4",
+            "playoff_pct_now": 100,
+            "playoff_pct_if_win": 100,
+            "playoff_pct_if_loss": 100,
+            "bye_pct_now": 49,
+            "bye_pct_if_win": 61,
+            "bye_pct_if_loss": 13,
+            "swing": 48
+          },
+          {
+            "team": "mikelanta",
+            "record": "5-7",
+            "playoff_pct_now": 3,
+            "playoff_pct_if_win": 7,
+            "playoff_pct_if_loss": 2,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 5
+          }
+        ],
+        "summary": "Silverbacks (100 vs 1) (8-4) makes the playoffs in roughly 100% of simulations with a win and roughly 100% with a loss, and gets a first-round bye in roughly 61% with a win versus 13% with a loss; mikelanta (5-7) makes the playoffs in roughly 7% of simulations with a win and roughly 2% with a loss."
+      },
+      {
+        "teams": [
+          "Theme From The Bottom",
+          "The Josh Allens \ud83d\udc10"
+        ],
+        "same_division": false,
+        "leverage": 19.0,
+        "detail": [
+          {
+            "team": "Theme From The Bottom",
+            "record": "1-11",
+            "playoff_pct_now": 0,
+            "playoff_pct_if_win": 0,
+            "playoff_pct_if_loss": 0,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 0
+          },
+          {
+            "team": "The Josh Allens \ud83d\udc10",
+            "record": "5-7",
+            "playoff_pct_now": 85,
+            "playoff_pct_if_win": 87,
+            "playoff_pct_if_loss": 68,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 19
+          }
+        ],
+        "summary": "Theme From The Bottom (1-11) makes the playoffs in roughly 0% of simulations with a win and roughly 0% with a loss; The Josh Allens \ud83d\udc10 (5-7) makes the playoffs in roughly 87% of simulations with a win and roughly 68% with a loss."
+      },
+      {
+        "teams": [
+          "Brent Looking 4 His Keys",
+          "Kirkumcised Penix"
+        ],
+        "same_division": false,
+        "leverage": 10.0,
+        "detail": [
+          {
+            "team": "Brent Looking 4 His Keys",
+            "record": "5-7",
+            "playoff_pct_now": 1,
+            "playoff_pct_if_win": 3,
+            "playoff_pct_if_loss": 0,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 3
+          },
+          {
+            "team": "Kirkumcised Penix",
+            "record": "5-7",
+            "playoff_pct_now": 7,
+            "playoff_pct_if_win": 10,
+            "playoff_pct_if_loss": 3,
+            "bye_pct_now": 0,
+            "bye_pct_if_win": 0,
+            "bye_pct_if_loss": 0,
+            "swing": 7
+          }
+        ],
+        "summary": "Brent Looking 4 His Keys (5-7) makes the playoffs in roughly 3% of simulations with a win and roughly 0% with a loss; Kirkumcised Penix (5-7) makes the playoffs in roughly 10% of simulations with a win and roughly 3% with a loss."
+      }
+    ],
+    "key_matchups_basis": "Rough Monte Carlo estimates (20,000 simulations): each team scores around its season average each remaining week, results and the points-based seed follow from those scores. Ranked by how much the game swings playoff and bye odds. Real tiebreakers may differ.",
     "clinch_notes": [
       "Ja'Marr Ja'Merrier has clinched a playoff spot.",
       "NateDawg726 has clinched a playoff spot."
@@ -337,6 +472,7 @@
       "opponent_points": 69.06,
       "margin": 67.08,
       "result": "W",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "10219",
@@ -484,6 +620,7 @@
       "opponent_points": 165.46,
       "margin": -47.38,
       "result": "L",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "10213",
@@ -638,6 +775,7 @@
       "opponent_points": 138.4,
       "margin": -53.74,
       "result": "L",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "11603",
@@ -764,6 +902,13 @@
       "opponent_points": 150.56,
       "margin": -22.7,
       "result": "L",
+      "bench_gap_not_decisive": {
+        "benched_player": "J.J. McCarthy",
+        "benched_points": 15.62,
+        "started_instead": "Josh Allen",
+        "started_points": 5.54,
+        "margin": 10.08
+      },
       "players_resolved": [
         {
           "player_id": "11565",
@@ -906,13 +1051,7 @@
         "points": 31.8,
         "started": true
       },
-      "bench_mistake": {
-        "benched_player": "J.J. McCarthy",
-        "benched_points": 15.62,
-        "started_instead": "Josh Allen",
-        "started_points": 5.54,
-        "margin": 10.08
-      },
+      "bench_mistake": null,
       "bench_gap_starter_scored_zero": null
     },
     {
@@ -924,6 +1063,13 @@
       "opponent_points": 136.14,
       "margin": -67.08,
       "result": "L",
+      "bench_gap_not_decisive": {
+        "benched_player": "Michael Mayer",
+        "benched_points": 18.3,
+        "started_instead": "Colston Loveland",
+        "started_points": -0.5,
+        "margin": 18.8
+      },
       "players_resolved": [
         {
           "player_id": "10229",
@@ -1073,13 +1219,7 @@
         "points": 18.3,
         "started": false
       },
-      "bench_mistake": {
-        "benched_player": "Michael Mayer",
-        "benched_points": 18.3,
-        "started_instead": "Colston Loveland",
-        "started_points": -0.5,
-        "margin": 18.8
-      },
+      "bench_mistake": null,
       "bench_gap_starter_scored_zero": null
     },
     {
@@ -1091,6 +1231,7 @@
       "opponent_points": 152.66,
       "margin": -35.22,
       "result": "L",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "11834",
@@ -1231,6 +1372,7 @@
       "opponent_points": 118.08,
       "margin": 47.38,
       "result": "W",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "11292",
@@ -1420,6 +1562,13 @@
       "opponent_points": 86.4,
       "margin": 54.18,
       "result": "W",
+      "bench_gap_not_decisive": {
+        "benched_player": "Joe Milton",
+        "benched_points": 37.74,
+        "started_instead": "Kirk Cousins",
+        "started_points": 12.24,
+        "margin": 25.5
+      },
       "players_resolved": [
         {
           "player_id": "11557",
@@ -1569,13 +1718,7 @@
         "points": 37.74,
         "started": false
       },
-      "bench_mistake": {
-        "benched_player": "Joe Milton",
-        "benched_points": 37.74,
-        "started_instead": "Kirk Cousins",
-        "started_points": 12.24,
-        "margin": 25.5
-      },
+      "bench_mistake": null,
       "bench_gap_starter_scored_zero": null
     },
     {
@@ -1587,6 +1730,13 @@
       "opponent_points": 140.58,
       "margin": -54.18,
       "result": "L",
+      "bench_gap_not_decisive": {
+        "benched_player": "Adonai Mitchell",
+        "benched_points": 14.0,
+        "started_instead": "Jadarian Price",
+        "started_points": 3.9,
+        "margin": 10.1
+      },
       "players_resolved": [
         {
           "player_id": "11625",
@@ -1722,13 +1872,7 @@
         "points": 17.8,
         "started": true
       },
-      "bench_mistake": {
-        "benched_player": "Adonai Mitchell",
-        "benched_points": 14.0,
-        "started_instead": "Jadarian Price",
-        "started_points": 3.9,
-        "margin": 10.1
-      },
+      "bench_mistake": null,
       "bench_gap_starter_scored_zero": null
     },
     {
@@ -1740,6 +1884,13 @@
       "opponent_points": 127.86,
       "margin": 22.7,
       "result": "W",
+      "bench_gap_not_decisive": {
+        "benched_player": "Jerry Jeudy",
+        "benched_points": 15.5,
+        "started_instead": "DJ Moore",
+        "started_points": 2.5,
+        "margin": 13.0
+      },
       "players_resolved": [
         {
           "player_id": "10236",
@@ -1861,13 +2012,7 @@
         "points": 40.0,
         "started": true
       },
-      "bench_mistake": {
-        "benched_player": "Jerry Jeudy",
-        "benched_points": 15.5,
-        "started_instead": "DJ Moore",
-        "started_points": 2.5,
-        "margin": 13.0
-      },
+      "bench_mistake": null,
       "bench_gap_starter_scored_zero": null
     },
     {
@@ -1879,6 +2024,7 @@
       "opponent_points": 117.44,
       "margin": 35.22,
       "result": "W",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "11560",
@@ -2005,6 +2151,7 @@
       "opponent_points": 84.66,
       "margin": 53.74,
       "result": "W",
+      "bench_gap_not_decisive": null,
       "players_resolved": [
         {
           "player_id": "10218",
@@ -2263,26 +2410,14 @@
       "last_mistake": null
     },
     "The Josh Allens \ud83d\udc10": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "J.J. McCarthy",
-        "benched_points": 15.62,
-        "started_instead": "Josh Allen",
-        "started_points": 5.54,
-        "margin": 10.08
-      }
+      "last_mistake": null
     },
     "Playing for 2027": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Michael Mayer",
-        "benched_points": 18.3,
-        "started_instead": "Colston Loveland",
-        "started_points": -0.5,
-        "margin": 18.8
-      }
+      "last_mistake": null
     },
     "Kirkumcised Penix": {
       "consecutive_weeks": 0,
@@ -2295,37 +2430,19 @@
       "last_mistake": null
     },
     "NateDawg726": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Joe Milton",
-        "benched_points": 37.74,
-        "started_instead": "Kirk Cousins",
-        "started_points": 12.24,
-        "margin": 25.5
-      }
+      "last_mistake": null
     },
     "demon44": {
-      "consecutive_weeks": 2,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Adonai Mitchell",
-        "benched_points": 14.0,
-        "started_instead": "Jadarian Price",
-        "started_points": 3.9,
-        "margin": 10.1
-      }
+      "last_mistake": null
     },
     "LaHorrible": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 12,
-      "last_mistake": {
-        "benched_player": "Jerry Jeudy",
-        "benched_points": 15.5,
-        "started_instead": "DJ Moore",
-        "started_points": 2.5,
-        "margin": 13.0
-      }
+      "last_mistake": null
     },
     "mikelanta": {
       "consecutive_weeks": 0,
