@@ -292,7 +292,12 @@ Return ONLY valid JSON (no markdown fences, no preamble) matching this shape:
     sixth_seed_race_summary (and points_behind_sixth_seed where given)
     unchanged, never recompute them, and say how close the race is. If the
     sixth-seed lead is under 25 points, call the race tight; otherwise do not
-    call it close.",
+    call it close, and never mention this threshold or any rule about
+    wording. CLINCHING: only say a team has clinched a playoff spot, a
+    division title or a first-round bye if playoff_picture.clinch_notes says
+    so, in those words. For any other team, you may say it has not clinched,
+    but never say a team is guaranteed, locked in, safe or eliminated, and
+    never call the top five seeds 'set' or 'guaranteed'.",
   "look_ahead": "1-2 paragraphs previewing next week's matchups",
   "story_state_updates": {
     "running_jokes": ["any new or continued bits to track"],

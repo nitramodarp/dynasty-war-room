@@ -839,12 +839,35 @@ def main():
     with open(PATHS["story_state"], "w") as f:
         json.dump(story_state, f, indent=2)
 
+    playoff_picture = compute_playoff_picture(standings)
+    try:
+        from clinch import compute_clinch
+        playoff_start = int((league.get("settings") or {}).get("playoff_week_start") or 15)
+        remaining = []
+        for wk in range(week_to_recap + 1, playoff_start):
+            by_id = {}
+            for m in get_matchups(wk):
+                if m.get("matchup_id") is not None:
+                    by_id.setdefault(m["matchup_id"], []).append(m["roster_id"])
+            remaining.append([tuple(v) for v in by_id.values() if len(v) == 2])
+        clinch = compute_clinch(standings, remaining)
+        playoff_picture["clinch_notes"] = (clinch or {}).get("notes", [])
+        playoff_picture["clinch_basis"] = (
+            f"Computed by exhaustive enumeration of the {clinch['games_remaining']} remaining "
+            f"regular-season games; ties in record counted against the team; points-based "
+            f"seed 6 never used to clinch or eliminate. Top {clinch['bye_slots']} seeds get byes."
+        ) if clinch else "Clinch status could not be computed; do not claim anyone clinched."
+    except Exception as e:  # never let clinch math break the newsletter
+        print(f"clinch computation skipped: {e}")
+        playoff_picture["clinch_notes"] = []
+        playoff_picture["clinch_basis"] = "Clinch status could not be computed; do not claim anyone clinched."
+
     data = {
         "season": nfl_state["season"],
         "week_recapped": week_to_recap,
         "week_upcoming": week_to_preview,
         "standings": standings,
-        "playoff_picture": compute_playoff_picture(standings),
+        "playoff_picture": playoff_picture,
         "current_waiver_priority_order": current_waiver_priority_order,
         "matchups_recap": matchups_recap,
         "matchups_preview": matchups_preview,
