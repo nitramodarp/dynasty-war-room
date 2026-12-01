@@ -2,29 +2,29 @@
   "_comment": "Persistent narrative state for the dynasty newsletter. Written by the pipeline each week \u2014 Python owns the counters, the model only writes narrative fields. Starts empty.",
   "last_week_updated": 12,
   "running_jokes": [
-    "Full Chuba has a bench mistake in back-to-back weeks now, this time losing 15.4 points by sitting Tank Dell for Mike Gesicki.",
-    "Theme From The Bottom made five free-agent quarterback moves this week alone, none of whom have scored a point yet, while also trading a rookie running back for a future pick.",
-    "The Josh Allens have now made a real, costly bench mistake in back-to-back weeks.",
     "Silverbacks (100 vs 1) has a real bench mistake in back-to-back weeks now, both involving a running back left on the bench.",
     "Theme From The Bottom added yet another pair of free agents this week (an uncontested quarterback and tight end swap) while sitting at 1-10, continuing the volume approach without results so far.",
     "demon44 benched a 28.2-point Brock Purdy for a 5.06-point Daniel Jones, the first time this specific mistake has shown up for that roster.",
     "NateDawg726 has a real bench mistake once again, this time leaving Joe Milton's 37.74 points on the bench behind Kirk Cousins's 12.24.",
     "Theme From The Bottom's bulk free-agent quarterback churn (Rourke, Aguilar, Brosmer, Kaliakmanis, among others) has produced zero combined points since being added.",
     "demon44 now has a bench mistake in back-to-back weeks, this time sitting Adonai Mitchell's 14 points for Jadarian Price's 3.9.",
-    "Ja'Marr Ja'Merrier's free, uncontested pickup of Drew Lock continues paying off, up to 34.2 cumulative points since Week 9 for no cost."
+    "Ja'Marr Ja'Merrier's free, uncontested pickup of Drew Lock continues paying off, up to 34.2 cumulative points since Week 9 for no cost.",
+    "Theme From The Bottom's bulk free-agent quarterback churn continues to produce nothing, while the team sits at 1-11 after another blowout loss.",
+    "Ja'Marr Ja'Merrier's free pickup of Drew Lock remains quietly productive at 34.2 cumulative points for zero cost.",
+    "NateDawg726 benched a 37.74-point Joe Milton for a 12.24-point Kirk Cousins, the single worst bench decision of the week by margin."
   ],
   "streaks": {
     "Brent Looking 4 His Keys": "A bench mistake this week, benching Mark Andrews for Jakobi Meyers.",
     "Theme From The Bottom": "Continuing heavy free-agent churn (two more moves this week) with a 1-10 record and still no bench-mistake streak active.",
-    "NateDawg726": "A real, costly bench mistake this week (Milton over Cousins, 25.5-point gap).",
-    "demon44": "Second straight week with a real bench mistake.",
+    "NateDawg726": "First-time bench mistake this week, sitting a 37.74-point Joe Milton for a 12.24-point Kirk Cousins.",
+    "demon44": "Second straight week with a real bench mistake, this time a 10.1-point gap at receiver.",
     "mikelanta": "The week's largest bench mistake, a 31.3-point gap on Tyler Allgeier left on the bench.",
     "Full Chuba": "Two straight weeks with a real, costly bench mistake.",
-    "Ja'Marr Ja'Merrier": "No bench mistake this week; remains the league's top seed at 10-2.",
-    "The Josh Allens \ud83d\udc10": "A bench mistake this week, benching J.J. McCarthy for Josh Allen, a 10.08-point gap.",
-    "Silverbacks (100 vs 1)": "No bench mistake this week after a prior streak; Tommy DeVito already scoring well off the waiver wire.",
-    "LaHorrible": "A bench mistake this week, sitting Jerry Jeudy's 15.5 for DJ Moore's 2.5.",
-    "Playing for 2027": "A bench mistake this week, sitting Michael Mayer's 18.3 for Colston Loveland's -0.5."
+    "Ja'Marr Ja'Merrier": "No bench mistake this week; has clinched a playoff spot at 10-2.",
+    "The Josh Allens \ud83d\udc10": "Real bench mistake in back-to-back weeks now (McCarthy over Allen this week, a 10.08-point gap).",
+    "Silverbacks (100 vs 1)": "No bench mistake this week; got the league's top individual score from Jahmyr Gibbs at 45.7.",
+    "LaHorrible": "First-time bench mistake this week, sitting Jerry Jeudy's 15.5 for DJ Moore's 2.5, despite winning the game comfortably.",
+    "Playing for 2027": "First-time bench mistake this week, sitting Michael Mayer's 18.3 for Colston Loveland's -0.5, in a 67-point loss."
   },
   "notable_quotes": [],
   "transaction_tracking": [
@@ -749,6 +749,6 @@
     "9": 1794314210000,
     "10": 1794915571000,
     "11": 1795524241937,
-    "12": 1796147272226
+    "12": 1796147425482
   }
 }

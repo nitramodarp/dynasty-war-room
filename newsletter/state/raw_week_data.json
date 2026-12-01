@@ -270,7 +270,12 @@
         "points_behind_sixth_seed": 512.68
       }
     ],
-    "sixth_seed_race_summary": "The Josh Allens \ud83d\udc10 holds the sixth seed with 1433.24 season points; Kirkumcised Penix trails by 69.04 points; mikelanta trails by 83.58 points; Playing for 2027 trails by 93.66 points."
+    "sixth_seed_race_summary": "The Josh Allens \ud83d\udc10 holds the sixth seed with 1433.24 season points; Kirkumcised Penix trails by 69.04 points; mikelanta trails by 83.58 points; Playing for 2027 trails by 93.66 points.",
+    "clinch_notes": [
+      "Ja'Marr Ja'Merrier has clinched a playoff spot.",
+      "NateDawg726 has clinched a playoff spot."
+    ],
+    "clinch_basis": "Computed by exhaustive enumeration of the 12 remaining regular-season games; ties in record counted against the team; points-based seed 6 never used to clinch or eliminate. Top 2 seeds get byes."
   },
   "current_waiver_priority_order": [
     {
@@ -2348,8 +2353,8 @@
       "position": "WR",
       "player_dropped": null,
       "used_waiver_priority": true,
-      "waiver_priority_before_move": 10,
-      "priority_cost_description": "was already near the back of the priority order (#10 of 12) \u2014 burning it cost next to nothing",
+      "waiver_priority_before_move": 12,
+      "priority_cost_description": "was already near the back of the priority order (#12 of 12) \u2014 burning it cost next to nothing",
       "possible_handcuff_of": null,
       "confirmed_homer_transaction": false,
       "move_number_for_team": 1,
@@ -2366,8 +2371,8 @@
       "position": "QB",
       "player_dropped": "J.K. Dobbins",
       "used_waiver_priority": true,
-      "waiver_priority_before_move": 7,
-      "priority_cost_description": "spent a mid-tier priority slot (#7 of 12)",
+      "waiver_priority_before_move": 10,
+      "priority_cost_description": "was already near the back of the priority order (#10 of 12) \u2014 burning it cost next to nothing",
       "possible_handcuff_of": null,
       "confirmed_homer_transaction": false,
       "move_number_for_team": 1,
@@ -2384,8 +2389,8 @@
       "position": "QB",
       "player_dropped": null,
       "used_waiver_priority": true,
-      "waiver_priority_before_move": 8,
-      "priority_cost_description": "spent a mid-tier priority slot (#8 of 12)",
+      "waiver_priority_before_move": 11,
+      "priority_cost_description": "was already near the back of the priority order (#11 of 12) \u2014 burning it cost next to nothing",
       "possible_handcuff_of": null,
       "confirmed_homer_transaction": false,
       "move_number_for_team": 1,
@@ -2402,7 +2407,7 @@
       "position": "TE",
       "player_dropped": null,
       "used_waiver_priority": false,
-      "waiver_priority_before_move": 8,
+      "waiver_priority_before_move": 11,
       "priority_cost_description": "no priority spent \u2014 an uncontested free-agent pickup, nobody else wanted him",
       "possible_handcuff_of": null,
       "confirmed_homer_transaction": false,
@@ -2420,7 +2425,7 @@
       "position": "QB",
       "player_dropped": "Marcus Mariota",
       "used_waiver_priority": false,
-      "waiver_priority_before_move": 11,
+      "waiver_priority_before_move": 8,
       "priority_cost_description": "no priority spent \u2014 an uncontested free-agent pickup, nobody else wanted him",
       "possible_handcuff_of": null,
       "confirmed_homer_transaction": false,
