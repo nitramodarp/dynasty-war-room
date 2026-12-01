@@ -77,3 +77,98 @@ def compute_clinch(standings, remaining_weeks, byes=2, spots=5, max_games=16):
             notes.append(f"{name} has " + " and ".join(labels) + ".")
     return {"notes": notes, "by_team": by_team,
             "games_remaining": len(games), "bye_slots": byes}
+
+
+def _seed_redraft(w, teams, fpts, divs):
+    """Return (playoff_set, bye_set) for one outcome. Ties in wins are broken
+    by current season points (a stand-in: real tiebreakers may differ)."""
+    key = lambda r: (w[r], fpts[r])
+    winners = [max(rs, key=key) for rs in divs.values()]
+    winners.sort(key=key, reverse=True)
+    rest = sorted((r for r in teams if r not in winners), key=key, reverse=True)
+    wild = rest[:2]
+    last = max(rest[2:], key=lambda r: fpts[r]) if len(rest) > 2 else None
+    playoff = set(winners) | set(wild) | ({last} if last is not None else set())
+    return playoff, set(winners[:2])
+
+
+def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
+                           sims=20000, score_sd=28.0, seed=12):
+    """Monte Carlo estimate of how much each game in the NEXT week swings each
+    team's playoff and bye odds. Each team scores Normal(its season average,
+    score_sd) every remaining week; results, final records and the points-based
+    seed all come out of those scores, so the sixth-seed race is uncertain too.
+    Divisional (redraft) format only. Returns None if it can't be computed."""
+    import random
+    games = [g for wk in remaining_weeks for g in wk]
+    if not remaining_weeks or not games:
+        return None
+    teams = {t["roster_id"]: t for t in standings}
+    if any(a not in teams or b not in teams for a, b in games):
+        return None
+    if all(t.get("division") is None for t in standings) or not games_played:
+        return None
+    base = {r: t["wins"] + 0.5 * t.get("ties", 0) for r, t in teams.items()}
+    avg = {r: t["fpts"] / games_played for r, t in teams.items()}
+    divs = {}
+    for r, t in teams.items():
+        divs.setdefault(t["division"], []).append(r)
+    nxt = len(remaining_weeks[0])
+    rng = random.Random(seed)
+    tally = {}
+    total = {r: [0, 0, 0] for r in teams}
+    for _ in range(sims):
+        w = dict(base)
+        fp = {r: teams[r]["fpts"] for r in teams}
+        results = []
+        for wk in remaining_weeks:
+            sc = {}
+            for a, b in wk:
+                for r in (a, b):
+                    sc[r] = rng.gauss(avg[r], score_sd)
+                    fp[r] += sc[r]
+                win = a if sc[a] >= sc[b] else b
+                w[win] += 1
+                results.append(win)
+        playoff, bye = _seed_redraft(w, teams, fp, divs)
+        for r in teams:
+            total[r][0] += 1
+            total[r][1] += r in playoff
+            total[r][2] += r in bye
+        for gi in range(nxt):
+            a, b = games[gi]
+            for r in (a, b):
+                c = tally.setdefault((r, gi, r == results[gi]), [0, 0, 0])
+                c[0] += 1
+                c[1] += r in playoff
+                c[2] += r in bye
+    pct = lambda c, i: round(100.0 * c[i] / c[0]) if c[0] else 0
+    out = []
+    for gi in range(nxt):
+        a, b = games[gi]
+        det, lev = [], 0.0
+        for r in (a, b):
+            win, loss = tally[(r, gi, True)], tally[(r, gi, False)]
+            d = {"team": teams[r]["team_name"].strip(),
+                 "record": f"{teams[r]['wins']}-{teams[r]['losses']}",
+                 "playoff_pct_now": pct(total[r], 1),
+                 "playoff_pct_if_win": pct(win, 1), "playoff_pct_if_loss": pct(loss, 1),
+                 "bye_pct_now": pct(total[r], 2),
+                 "bye_pct_if_win": pct(win, 2), "bye_pct_if_loss": pct(loss, 2)}
+            d["swing"] = (d["playoff_pct_if_win"] - d["playoff_pct_if_loss"]) + (d["bye_pct_if_win"] - d["bye_pct_if_loss"])
+            lev += d["swing"]
+            det.append(d)
+        same_div = teams[a]["division"] == teams[b]["division"]
+        parts = []
+        for d in det:
+            bit = (f"{d['team']} ({d['record']}) makes the playoffs in roughly {d['playoff_pct_if_win']}% of "
+                   f"simulations with a win and roughly {d['playoff_pct_if_loss']}% with a loss")
+            if abs(d["bye_pct_if_win"] - d["bye_pct_if_loss"]) >= 3:
+                bit += (f", and gets a first-round bye in roughly {d['bye_pct_if_win']}% with a win versus "
+                        f"{d['bye_pct_if_loss']}% with a loss")
+            parts.append(bit)
+        out.append({"teams": [det[0]["team"], det[1]["team"]], "same_division": same_div,
+                    "leverage": round(lev, 1), "detail": det,
+                    "summary": ("Division rivals. " if same_div else "") + "; ".join(parts) + "."})
+    out.sort(key=lambda g: g["leverage"], reverse=True)
+    return out[:top_n]
