@@ -79,11 +79,31 @@ def compute_clinch(standings, remaining_weeks, byes=2, spots=5, max_games=16):
             "games_remaining": len(games), "bye_slots": byes}
 
 
-def _seed_redraft(w, teams, fpts, divs):
-    """Return (playoff_set, bye_set) for one outcome. Ties in wins are broken
-    by current season points (a stand-in: real tiebreakers may differ)."""
+def division_winner(rs, w, fpts, h2h=None):
+    """Division winner. Tiebreak order (confirmed for the redraft league):
+    1) head-to-head, 2) points scored. `h2h[(a, b)]` is a's wins over b this
+    season. With two tied teams it is plain head-to-head; with three or more
+    it is win share among the tied teams only, then points scored. A split
+    series falls through to points."""
+    top = max(w[r] for r in rs)
+    tied = [r for r in rs if w[r] == top]
+    if len(tied) == 1:
+        return tied[0]
+    if h2h:
+        def share(r):
+            won = sum(h2h.get((r, o), 0) for o in tied if o != r)
+            lost = sum(h2h.get((o, r), 0) for o in tied if o != r)
+            return won / (won + lost) if won + lost else 0.5
+        return max(tied, key=lambda r: (share(r), fpts[r]))
+    return max(tied, key=lambda r: fpts[r])
+
+
+def _seed_redraft(w, teams, fpts, divs, h2h=None):
+    """Return (playoff_set, bye_set) for one outcome. Division ties use
+    head-to-head then points; other ties in wins are broken by current season
+    points (a stand-in: real tiebreakers may differ)."""
     key = lambda r: (w[r], fpts[r])
-    winners = [max(rs, key=key) for rs in divs.values()]
+    winners = [division_winner(rs, w, fpts, h2h) for rs in divs.values()]
     winners.sort(key=key, reverse=True)
     rest = sorted((r for r in teams if r not in winners), key=key, reverse=True)
     wild = rest[:2]
@@ -104,7 +124,7 @@ def _seed_flat(w, teams, fpts, spots=5, byes=2):
 
 
 def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
-                           sims=20000, score_sd=28.0, seed=12):
+                           sims=20000, score_sd=28.0, seed=12, h2h=None):
     """Monte Carlo estimate of how much each game in the NEXT week swings each
     team's playoff and bye odds. Each team scores Normal(its season average,
     score_sd) every remaining week; results, final records and the points-based
@@ -134,6 +154,7 @@ def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
         w = dict(base)
         fp = {r: teams[r]["fpts"] for r in teams}
         results = []
+        hh = dict(h2h) if h2h else None
         for wk in remaining_weeks:
             sc = {}
             for a, b in wk:
@@ -143,7 +164,10 @@ def compute_matchup_stakes(standings, remaining_weeks, games_played, top_n=4,
                 win = a if sc[a] >= sc[b] else b
                 w[win] += 1
                 results.append(win)
-        playoff, bye = (_seed_redraft(w, teams, fp, divs) if divisional
+                if hh is not None:
+                    k = (win, b if win == a else a)
+                    hh[k] = hh.get(k, 0) + 1
+        playoff, bye = (_seed_redraft(w, teams, fp, divs, hh) if divisional
                         else _seed_flat(w, teams, fp))
         for r in teams:
             total[r][0] += 1
