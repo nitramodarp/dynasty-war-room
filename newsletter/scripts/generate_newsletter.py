@@ -331,6 +331,12 @@ computed in code — quote them exactly. matchups_preview is empty on purpose.
   favored, do not say who hosts, do not mention divisions in the preview,
   and do not call anything a rematch.
 - Everything else (recap, transactions) works as usual.
+- TONE: this is the playoffs, so write with stakes and energy. Frame every
+  game by what is on the line (who advances, who they meet next, who goes
+  home). Use short, punchy sentences, a strong lead, and the human story
+  (a low seed, a team that just made it, a tiebreak that decided a season).
+  Energy comes from verified facts only: never invent drama, momentum,
+  streaks, narratives about confidence, or predictions.
 """
 
 PLAYOFF_ADDENDUM = """
@@ -361,6 +367,12 @@ exactly. Rules that replace the regular-season ones above:
   divisions. If champion is not null, write a short season sendoff instead
   of a preview and do not invent a next week.
 - meme_brief: built on the week's playoff story.
+- TONE: this is the playoffs, so write with stakes and energy. Frame every
+  game by what is on the line (who advances, who they meet next, who goes
+  home). Use short, punchy sentences, a strong lead, and the human story
+  (a low seed, a team that just made it, a tiebreak that decided a season).
+  Energy comes from verified facts only: never invent drama, momentum,
+  streaks, narratives about confidence, or predictions.
 - Use earlier_rounds_results only for context on how a team got here; never
   invent any other history.
 """
