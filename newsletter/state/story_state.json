@@ -849,5 +849,64 @@
     "12": 1796149480455,
     "13": 1796731753780,
     "14": 1797337065171
+  },
+  "playoff_seeds": [
+    1,
+    8,
+    7,
+    10,
+    12,
+    11
+  ],
+  "playoff_seeds_frozen_after_week": 14,
+  "final_regular_season_records": {
+    "1": {
+      "wins": 11,
+      "losses": 3
+    },
+    "8": {
+      "wins": 10,
+      "losses": 4
+    },
+    "7": {
+      "wins": 9,
+      "losses": 5
+    },
+    "10": {
+      "wins": 9,
+      "losses": 5
+    },
+    "12": {
+      "wins": 8,
+      "losses": 6
+    },
+    "11": {
+      "wins": 7,
+      "losses": 7
+    },
+    "6": {
+      "wins": 6,
+      "losses": 8
+    },
+    "9": {
+      "wins": 6,
+      "losses": 8
+    },
+    "5": {
+      "wins": 6,
+      "losses": 8
+    },
+    "4": {
+      "wins": 5,
+      "losses": 9
+    },
+    "2": {
+      "wins": 5,
+      "losses": 9
+    },
+    "3": {
+      "wins": 2,
+      "losses": 12
+    }
   }
 }

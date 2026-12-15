@@ -55,10 +55,29 @@ def main():
     with open(PATHS["template"]) as f:
         template = f.read()
 
-    rankings_html = "\n".join(
-        f"      <li><b>{r['team']}</b> — {r['blurb']}</li>"
-        for r in sorted(draft["power_rankings"], key=lambda x: x["rank"])
-    )
+    playoffs = raw.get("playoffs") if raw.get("phase") == "playoffs" else None
+    if playoffs:
+        # Deterministic: the bracket status comes from code, not the model.
+        champ = playoffs.get("champion")
+        alive = playoffs.get("alive_teams") or []
+        rows = [f"      <li><b>{a['team_name']}</b> — seed {a['seed']} ({a['record']})</li>" for a in alive]
+        out = playoffs.get("eliminated_all") or []
+        if out:
+            rows.append("      <li><i>Eliminated:</i> " + ", ".join(
+                f"{o['team_name']} (seed {o['seed']})" for o in out) + "</li>")
+        rankings_html = "\n".join(rows)
+        rankings_title = "Champion" if champ else "Still Alive"
+        standings_title = "The Bracket"
+        label = playoffs.get("round_recapped_label") or ""
+        subhead = f"Only Offensive Matters — Week {raw['week_recapped']} Playoff Recap ({label})"
+    else:
+        rankings_html = "\n".join(
+            f"      <li><b>{r['team']}</b> — {r['blurb']}</li>"
+            for r in sorted(draft["power_rankings"], key=lambda x: x["rank"])
+        )
+        rankings_title = "Power Rankings"
+        standings_title = "Standings & The Playoff Hunt"
+        subhead = f"Only Offensive Matters — Week {raw['week_recapped']} Recap"
 
     # Deterministic — built directly from raw data, not authored by the
     # model. It's a plain factual ordered list; there's no upside to
@@ -84,6 +103,9 @@ def main():
         .replace("{{RECAP}}", to_paragraphs(draft["recap"]))
         .replace("{{TRANSACTION_DESK}}", to_paragraphs(draft["transaction_desk"]))
         .replace("{{TRADE_DESK_SECTION}}", trade_section)
+        .replace("{{RANKINGS_TITLE}}", rankings_title)
+        .replace("{{STANDINGS_TITLE}}", standings_title)
+        .replace("{{SUBHEAD}}", subhead)
         .replace("{{POWER_RANKINGS_HTML}}", rankings_html)
         .replace("{{STANDINGS_NARRATIVE}}", to_paragraphs(draft["standings_narrative"]))
         .replace("{{WAIVER_PRIORITY_HTML}}", waiver_priority_html)

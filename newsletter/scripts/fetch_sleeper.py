@@ -850,10 +850,20 @@ def main():
     with open(PATHS["story_state"], "w") as f:
         json.dump(story_state, f, indent=2)
 
-    playoff_picture = compute_playoff_picture(standings)
+    playoff_start = int((league.get("settings") or {}).get("playoff_week_start") or 15)
+    from playoffs import phase_for
+    phase = phase_for(week_to_recap, playoff_start)
+    in_playoffs = phase in ("playoffs", "season_over")
+    if in_playoffs:
+        # Standings now include (or may include) playoff games, so the picture is
+        # frozen from the seeds saved at the end of the regular season.
+        playoff_picture = {"note": "Regular season is over; see the playoffs section for the bracket."}
+    else:
+        playoff_picture = compute_playoff_picture(standings)
     try:
+        if in_playoffs:
+            raise RuntimeError("playoff mode: regular-season clinch math not applicable")
         from clinch import compute_clinch
-        playoff_start = int((league.get("settings") or {}).get("playoff_week_start") or 15)
         remaining = []
         for wk in range(week_to_recap + 1, playoff_start):
             by_id = {}
@@ -878,7 +888,64 @@ def main():
     except Exception as e:  # never let clinch math break the newsletter
         print(f"clinch computation skipped: {e}")
         playoff_picture["clinch_notes"] = []
-        playoff_picture["clinch_basis"] = "Clinch status could not be computed; do not claim anyone clinched."
+        playoff_picture["clinch_basis"] = (
+            "The regular season is over; playoff seeds are final. Do not discuss clinching."
+            if (in_playoffs or phase == "regular_season_final")
+            else "Clinch status could not be computed; do not claim anyone clinched.")
+
+    playoffs_section = None
+    try:
+        from playoffs import (build_playoffs, seeds_from_playoff_picture,
+                              annotate_recap_matchups, bracket_cross_check)
+        if phase == "regular_season_final":
+            seed_ids = [t["roster_id"] for t in seeds_from_playoff_picture(playoff_picture)]
+            if len(seed_ids) == 6:
+                story_state["playoff_seeds"] = seed_ids
+                story_state["playoff_seeds_frozen_after_week"] = week_to_recap
+        elif phase in ("playoffs", "season_over"):
+            seed_ids = story_state.get("playoff_seeds") or []
+        else:
+            seed_ids = []
+        if phase and len(seed_ids) == 6:
+            std_by_id = {t["roster_id"]: t for t in standings}
+            if phase == "regular_season_final":
+                std_final = std_by_id
+            else:
+                std_final = {rid: {"wins": e.get("wins", 0), "losses": e.get("losses", 0)}
+                             for rid, e in (story_state.get("final_regular_season_records") or {}).items()}
+                std_final = {int(k): v for k, v in std_final.items()}
+            if phase == "regular_season_final":
+                story_state["final_regular_season_records"] = {
+                    str(t["roster_id"]): {"wins": t["wins"], "losses": t["losses"]} for t in standings}
+            weeks_cache = {}
+            def wk_matchups(w):
+                if w not in weeks_cache:
+                    weeks_cache[w] = get_matchups(w)
+                return weeks_cache[w]
+            playoffs_section = build_playoffs(
+                seed_ids, std_final, week_to_recap, playoff_start, wk_matchups,
+                lambda rid: roster_names.get(rid, {}).get("team_name", "Unknown"))
+            if playoffs_section and phase != "regular_season_final":
+                try:
+                    api_bracket = get(f"{BASE}/league/{LEAGUE_ID}/winners_bracket")
+                except Exception as e:
+                    api_bracket = None
+                    print(f"winners_bracket fetch failed: {e}")
+                playoffs_section["sleeper_bracket_check"] = bracket_cross_check(api_bracket, playoffs_section, seed_ids)
+            if playoffs_section and phase in ("playoffs", "season_over"):
+                po_games = annotate_recap_matchups(matchups_recap, playoffs_section)
+                game_highlights = compute_game_highlights(po_games) if po_games else game_highlights
+                league_top_scorer = compute_league_top_scorer(matchups_recap)
+        elif phase:
+            print(f"WARNING: playoff phase {phase} but no stored seeds ({len(seed_ids)}); playoff mode skipped.")
+    except Exception as e:
+        print(f"WARNING: playoff section failed: {e}")
+        playoffs_section = None
+    if playoffs_section:
+        playoffs_section.pop("_game_pairs_by_round", None)
+        playoffs_section.pop("playoff_roster_ids", None)
+    with open(PATHS["story_state"], "w") as f:
+        json.dump(story_state, f, indent=2)
 
     data = {
         "season": nfl_state["season"],
@@ -888,7 +955,11 @@ def main():
         "playoff_picture": playoff_picture,
         "current_waiver_priority_order": current_waiver_priority_order,
         "matchups_recap": matchups_recap,
-        "matchups_preview": matchups_preview,
+        "matchups_preview": ([] if playoffs_section else matchups_preview),
+        "matchups_preview_note": ("Regular-season pairings; the playoff bracket supersedes them. Do not use for next-week matchups."
+                                  if phase else None),
+        "phase": phase if playoffs_section else "regular_season",
+        "playoffs": playoffs_section,
         "league_top_scorer": league_top_scorer,
         "game_highlights": game_highlights,
         "bench_mistake_streaks": bench_mistake_streaks,

@@ -314,6 +314,57 @@ Return ONLY valid JSON (no markdown fences, no preamble) matching this shape:
 }
 """
 
+
+PLAYOFF_FINAL_RS_ADDENDUM = """
+
+PLAYOFF TRANSITION — THIS WEEK ENDED THE REGULAR SEASON. Playoff seeds are
+final. Use the "playoffs" section of the data for everything about the
+bracket: "seeds", "bye_teams", "next_round_games" and "later_rounds" are
+computed in code — quote them exactly. matchups_preview is empty on purpose.
+- standings_narrative: the final six seeds, who earned them and how (division
+  winners, best remaining records, points-based sixth seed — use the exact
+  sixth_seed_race_summary numbers if present), who missed out, and that seeds
+  1 and 2 have byes. Never discuss clinching; it is over.
+- look_ahead: preview the two first-round games in next_round_games and say
+  who the byes face in the second round using later_rounds. The bracket is
+  fixed (no reseeding). Do NOT give odds or predictions, do not call anyone
+  favored, do not say who hosts, do not mention divisions in the preview,
+  and do not call anything a rematch.
+- Everything else (recap, transactions) works as usual.
+"""
+
+PLAYOFF_ADDENDUM = """
+
+PLAYOFF WEEK — the regular season is over. The "playoffs" section of the data
+is computed in code from actual matchup points; trust it and quote it
+exactly. Rules that replace the regular-season ones above:
+- recap: cover ONLY the games listed in playoffs.games_recapped (winner,
+  loser, both scores, margin, seeds). Games outside the bracket (consolation,
+  teams already eliminated, byes) are not news — do not recap them, and do
+  not mention teams that had a bye this round except to say they were on a
+  bye. Lead with the closest game if the margin is 10 points or fewer,
+  otherwise the biggest story. A team that won after a tiebreak (tiebreak_used)
+  should say so only if that flag is true.
+- Bench rule is unchanged: only a "bench_mistake" in the data that is NOT
+  null counts, and only for a bracket game. No blame language; plain facts.
+- transaction_desk: brief. Only transactions in the data. If there are none,
+  say the wire was quiet in one sentence.
+- Do NOT include power_rankings (the page builds the "Still Alive" list from
+  code). Return the other keys.
+- standings_narrative becomes "The Bracket": who advanced, who was
+  eliminated this round (playoffs.eliminated_this_round), and who is left
+  (alive_teams). If playoffs.champion is not null, name the champion, their
+  seed and record, and the title game score; this is the season finale.
+- look_ahead: preview playoffs.next_round_games only (and later_rounds if
+  given). Use seeds and regular-season records from the data. No odds, no
+  predictions, no favorites, no "hosts"/home field, no rematch claims, no
+  divisions. If champion is not null, write a short season sendoff instead
+  of a preview and do not invent a next week.
+- meme_brief: built on the week's playoff story.
+- Use earlier_rounds_results only for context on how a team got here; never
+  invent any other history.
+"""
+
 REQUIRED_KEYS = ["headline", "meme_brief", "recap", "transaction_desk", "trade_desk", "power_rankings", "standings_narrative", "look_ahead"]
 
 
@@ -440,7 +491,7 @@ def find_field_name_leak(obj):
     return None
 
 
-def call_claude(user_content, expect_trades=False):
+def call_claude(user_content, expect_trades=False, system_prompt=None, required_keys=None):
     """Retries on a malformed/incomplete response — occasionally the model
     produces an unterminated string with no self-correction, confirmed as
     a real failure mode on the draft-recap sibling script. Better to spend
@@ -459,7 +510,7 @@ def call_claude(user_content, expect_trades=False):
                     "model": CLAUDE_MODEL,
                     "max_tokens": 8000,
                     "thinking": {"type": "disabled"},
-                    "system": SYSTEM_PROMPT,
+                    "system": system_prompt or SYSTEM_PROMPT,
                     "messages": [{"role": "user", "content": user_content}],
                 },
                 timeout=120,
@@ -488,7 +539,7 @@ def call_claude(user_content, expect_trades=False):
             if not text.strip():
                 raise RuntimeError(f"Model returned no text content. Full API response: {json.dumps(data)}")
 
-            parsed = parse_best_json(text, REQUIRED_KEYS)
+            parsed = parse_best_json(text, required_keys or REQUIRED_KEYS)
 
             has_trade_text = bool((parsed.get("trade_desk") or "").strip())
             if expect_trades and not has_trade_text:
@@ -532,7 +583,16 @@ def main():
         "instructions": "Write this week's newsletter. Use persistent_story_state_so_far for continuity but don't force references that don't fit — only callback a running joke if this week's data actually supports it. Do not invent ANYTHING about a previous week or the season as a whole in ANY section — see the CRITICAL rule above."
     }, indent=2)
 
-    draft = call_claude(user_content, expect_trades=bool(raw.get("trades_this_week")))
+    phase = raw.get("phase")
+    et = bool(raw.get("trades_this_week"))
+    if phase == "playoffs":
+        draft = call_claude(user_content, et, SYSTEM_PROMPT + PLAYOFF_ADDENDUM,
+                            [k for k in REQUIRED_KEYS if k != "power_rankings"])
+        draft.setdefault("power_rankings", [])
+    elif phase == "regular_season" or not raw.get("playoffs"):
+        draft = call_claude(user_content, expect_trades=et)
+    else:
+        draft = call_claude(user_content, et, SYSTEM_PROMPT + PLAYOFF_FINAL_RS_ADDENDUM)
 
     with open(PATHS["newsletter_draft"], "w") as f:
         json.dump(draft, f, indent=2)
