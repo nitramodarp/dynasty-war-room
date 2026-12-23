@@ -19,7 +19,7 @@
     "NateDawg726": "Lost by 6.94 to Ja'Marr Ja'Merrier after benching Spencer Rattler's 36.88 points for Joe Milton's 2.96 \u2014 the second straight week that exact bench mistake has cost them a game.",
     "demon44": "Blew out Ja'Marr Ja'Merrier by 49.9 behind Brock Purdy's league-leading 37.32.",
     "mikelanta": "Eliminated in the first round, falling 160.64 to 133.54 to Silverbacks (100 vs 1).",
-    "Full Chuba": "Eliminated in the first round after a second straight week with a costly bench decision, this one sitting Khalil Shakir for Carnell Tate by 18.9 points in an 8.84-point loss.",
+    "Full Chuba": "Eliminated in the first round, losing 133.46 to 124.62 to LaHorrible; Carnell Tate hurt his ankle in the game.",
     "Ja'Marr Ja'Merrier": "Won the week's closest game, 113.14 to 106.2, and remains the league's top seed at 11-3.",
     "The Josh Allens \ud83d\udc10": "Lost by 58.36 to Full Chuba despite Josh Allen's league-leading 44.14 points, and trails mikelanta by 24.06 points in the sixth-seed race.",
     "Silverbacks (100 vs 1)": "Won the first-round matchup by 27.1 over mikelanta and advances to the semifinals against NateDawg726.",
@@ -664,15 +664,9 @@
       "last_mistake": null
     },
     "Full Chuba": {
-      "consecutive_weeks": 1,
+      "consecutive_weeks": 0,
       "last_week_counted": 15,
-      "last_mistake": {
-        "benched_player": "Khalil Shakir",
-        "benched_points": 22.5,
-        "started_instead": "Carnell Tate",
-        "started_points": 3.6,
-        "margin": 18.9
-      }
+      "last_mistake": null
     },
     "Ja'Marr Ja'Merrier": {
       "consecutive_weeks": 0,
