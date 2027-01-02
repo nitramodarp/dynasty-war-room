@@ -1716,6 +1716,7 @@ const CONFIG = {
   },
   CONTENTION_WINDOW: {
     qbWeight: 1.5,       // Superflex QB weighting in starter-age + archetype-count calc
+    weakProjTeams: 4,    // bottom N in projected points can't read as opening/prime
     awayMaxAge: 24.5, awayYoungCount: 7,      // weighted starter age/young-count -> "2-3 YRS AWAY"
     openingMaxAge: 26.5, openingPeakCount: 9, // -> "WINDOW OPENING"
     primeMaxAge: 28.5, primePeakCount: 7,     // -> "PRIME WINDOW"
@@ -3586,8 +3587,31 @@ function toggleTeamRoster(teamName) {
     </div>`;
 }
 
-// Returns contention window label and color for a team's roster
+// Returns contention window label and color for a team's roster.
+// Age sets the baseline; a team projected near the bottom can't read as opening or prime.
 function calcContentionWindow(players) {
+  const byAge = calcAgeWindow(players);
+  if (byAge.years === null || !isWeakProjection(players)) return byAge;
+  return byAge.years >= 1
+    ? { label: '2-3 YRS AWAY', color: 'var(--blue)', years: 2.5 }
+    : { label: 'WINDOW CLOSING', color: 'var(--red)', years: -2 };
+}
+
+// True if this roster's projected points (same figure as the card's PROJ PTS) rank in the
+// league's bottom N. False when projections aren't loaded, so the age-only read stands.
+function isWeakProjection(players) {
+  const rosters = STATE.allRosters || {};
+  if (!STATE.projMap || !Object.keys(STATE.projMap).length || !players.length) return false;
+  const names = Object.keys(rosters).filter(n => rosters[n].length);
+  const mine = names.find(n => rosters[n].some(p => p.sleeperId === players[0].sleeperId));
+  if (!mine) return false;
+  const proj = {};
+  names.forEach(n => { proj[n] = blendLiveProjection(n, teamProjStarters(rosters[n])); });
+  const rank = 1 + names.filter(n => proj[n] > proj[mine]).length;
+  return rank > names.length - CONFIG.CONTENTION_WINDOW.weakProjTeams;
+}
+
+function calcAgeWindow(players) {
   if (!players || !players.length) return { label: 'Unknown', color: 'var(--text-muted)', years: null };
   const W = CONFIG.CONTENTION_WINDOW;
   // Get top starters by value (top 10 non-QB + top 2 QB)
@@ -6204,6 +6228,8 @@ async function fetchProjections(force) {
     }
     STATE.projMap = map;
     try { applyLiveBlend(); } catch (e) { console.warn('applyLiveBlend failed:', e.message); }
+    // Windows depend on projections: redo anything already drawn without them.
+    try { if (STATE.powerRankings) { calcPowerRankings(); generateGMBrief(); } } catch (e) { console.warn('window refresh failed:', e.message); }
   } catch (e) {
     console.warn('fetchProjections failed:', e.message);
     STATE.projMap = map; // may be empty; UI shows dashes
